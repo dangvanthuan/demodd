@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>React Native TypeScript Nâng Cao - 13 Buổi | Cổng bài giảng</title>
+  <meta name="description" content="Cổng bài giảng Lập trình trên Thiết bị di động (React Native TypeScript nâng cao) gồm 13 buổi (baigiangbuoi1.html đến baigiangbuoi13.html) và Dashboard theo dõi tiến độ.">
+  <style>
+:root {
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-alt: #edf2f9;
+  --surface-hover: #f7faff;
+  --text: #132033;
+  --text-soft: #36475e;
+  --muted: #5a6c84;
+  --border: #d7e1ee;
+  --border-strong: #bccadd;
+  --primary: #0b5ed7;
+  --primary-hover: #084ab0;
+  --primary-soft: #e7f1ff;
+  --teal: #078e67;
+  --teal-soft: #e4f6ef;
+  --indigo: #5b42d6;
+  --indigo-soft: #eeebff;
+  --amber: #b36b00;
+  --amber-soft: #fff3da;
+  --danger: #c62828;
+  --danger-soft: #fdecec;
+  --shadow-sm: 0 1px 2px rgba(15, 35, 65, 0.05), 0 4px 12px rgba(15, 35, 65, 0.04);
+  --shadow-md: 0 8px 28px rgba(15, 35, 65, 0.09);
+  --nav-bg: rgba(255, 255, 255, 0.88);
+  --hero-bg: linear-gradient(135deg, #063987 0%, #0b5ed7 50%, #078e67 100%);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #0b1320;
+  --surface: #121d30;
+  --surface-alt: #18253d;
+  --surface-hover: #1d2d49;
+  --text: #edf3fb;
+  --text-soft: #c7d5e7;
+  --muted: #8ea2bd;
+  --border: #25354f;
+  --border-strong: #354a6b;
+  --primary: #4c95ff;
+  --primary-hover: #6aa7ff;
+  --primary-soft: rgba(76, 149, 255, 0.16);
+  --teal: #34d399;
+  --teal-soft: rgba(52, 211, 153, 0.15);
+  --indigo: #a796ff;
+  --indigo-soft: rgba(167, 150, 255, 0.16);
+  --amber: #f5b942;
+  --amber-soft: rgba(245, 185, 66, 0.16);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.15);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --nav-bg: rgba(18, 29, 48, 0.88);
+  --hero-bg: linear-gradient(135deg, #071e46 0%, #0b4193 52%, #065b45 100%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+
+/* Top Navbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; }
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--hero-bg);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(11, 94, 215, 0.25);
+}
+.brand-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-link {
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-soft);
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link:hover { background: var(--surface-alt); color: var(--text); text-decoration: none; }
+.nav-link.active { background: var(--primary-soft); color: var(--primary); }
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+.icon-btn:hover { background: var(--surface-alt); border-color: var(--border-strong); color: var(--text); }
+
+/* Hero */
+.hero {
+  background: var(--hero-bg);
+  color: #ffffff;
+  padding: 38px 20px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 82% 20%, rgba(255,255,255,0.13) 0%, transparent 42%),
+                    radial-gradient(circle at 15% 85%, rgba(52,211,153,0.16) 0%, transparent 38%);
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 3.6vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.hero-sub {
+  margin: 0;
+  font-size: 16px;
+  max-width: 780px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.12s, background 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+}
+.btn:hover { background: var(--primary-hover); text-decoration: none; transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+.btn-white { background: #ffffff; color: #084ab0; box-shadow: 0 4px 14px rgba(0,0,0,0.14); }
+.btn-white:hover { background: #f0f6ff; color: #063987; }
+.btn-glass { background: rgba(255,255,255,0.14); color: #ffffff; border-color: rgba(255,255,255,0.32); }
+.btn-glass:hover { background: rgba(255,255,255,0.24); }
+.btn-soft { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+.btn-soft:hover { background: var(--border); }
+.btn-teal { background: var(--teal); color: #ffffff; }
+.btn-teal:hover { filter: brightness(0.93); }
+.btn-danger { background: var(--danger); color: #ffffff; }
+.btn-danger:hover { filter: brightness(0.92); }
+.btn-outline { background: transparent; color: var(--primary); border-color: var(--border-strong); }
+.btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); }
+
+/* Container & Layout */
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 24px 20px 44px;
+}
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 30px 0 14px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: 21px;
+  letter-spacing: -0.015em;
+}
+.section-head p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Cards & Stats */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 14px;
+  margin-top: -26px;
+  position: relative;
+  z-index: 2;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stat-label { font-size: 12.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.stat-val { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.stat-note { font-size: 12.5px; color: var(--muted); }
+.progress-track {
+  height: 9px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--teal));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Pills / Badges */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pill-g0 { background: var(--primary-soft); color: var(--primary); }
+.pill-g1 { background: var(--teal-soft); color: var(--teal); }
+.pill-g2 { background: var(--indigo-soft); color: var(--indigo); }
+.pill-g3 { background: var(--amber-soft); color: var(--amber); }
+.pill-done { background: var(--teal-soft); color: var(--teal); }
+.pill-todo { background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-err { background: var(--danger-soft); color: var(--danger); }
+.mono {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  background: var(--surface-alt);
+  padding: 2px 7px;
+  border-radius: 6px;
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+}
+
+/* Controls */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 18px 0 12px;
+}
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+.input, .select {
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-size: 14px;
+  color: var(--text);
+}
+.search-box .input { width: 100%; padding-left: 38px; }
+.chips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.chip:hover { border-color: var(--primary); color: var(--primary); }
+.chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+/* Alerts / Notes */
+.callout {
+  background: var(--amber-soft);
+  border: 1px solid rgba(179, 107, 0, 0.3);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--text);
+}
+.callout-info {
+  background: var(--primary-soft);
+  border-color: rgba(11, 94, 215, 0.25);
+}
+.callout-ok {
+  background: var(--teal-soft);
+  border-color: rgba(7, 142, 103, 0.28);
+}
+
+/* Modal Preview Viewer */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(8, 16, 30, 0.72);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-shell {
+  width: min(1280px, 100%);
+  height: min(90vh, 920px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.modal-shell.fullscreen {
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+.modal-backdrop.has-fs { padding: 0; }
+.modal-head {
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.modal-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.modal-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.modal-frame-wrap {
+  position: relative;
+  flex: 1;
+  background: #fff;
+}
+.modal-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #fff;
+}
+.modal-foot {
+  padding: 7px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+table { width: 100%; border-collapse: collapse; min-width: 760px; }
+th, td {
+  padding: 12px 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+  font-size: 13.5px;
+}
+th {
+  background: var(--surface-alt);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: var(--surface-hover); }
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 300;
+  background: #132033;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.22s, transform 0.22s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 20px;
+  font-size: 13px;
+  text-align: center;
+}
+footer a { font-weight: 600; }
+
+/* Responsive */
+@media (max-width: 720px) {
+  .hero { padding: 28px 16px 36px; }
+  .wrap { padding: 18px 14px 36px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); margin-top: -18px; }
+  .stat-val { font-size: 24px; }
+  .topbar-inner { padding: 10px 14px; }
+}
+@media print {
+  .topbar, .hero-actions, .toolbar, .chips, .no-print, .modal-backdrop, .toast { display: none !important; }
+  .hero { background: none !important; color: #000 !important; padding: 10px 0 !important; }
+  .hero-sub, .hero-badge { color: #333 !important; border-color: #999 !important; }
+  .card, .stat-card, .table-wrap { box-shadow: none !important; border-color: #ccc !important; }
+  .stats-grid { margin-top: 8px !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.lesson-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+  position: relative;
+}
+.lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+.lesson-card.is-done {
+  border-color: rgba(7, 142, 103, 0.48);
+}
+.lesson-card.is-done::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 14px; bottom: 14px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--teal);
+}
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lesson-num {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.lesson-card.is-done .lesson-num { color: var(--teal); }
+.lesson-title {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.lesson-desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  flex: 1;
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.mini-tag {
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--surface-alt);
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  font-weight: 600;
+}
+.file-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.check-label {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--text-soft);
+  user-select: none;
+}
+.check-label input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
+
+/* List view */
+.grid.list-view { grid-template-columns: 1fr; gap: 10px; }
+.grid.list-view .lesson-card {
+  display: grid;
+  grid-template-columns: 64px minmax(220px, 1.4fr) minmax(180px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+.grid.list-view .card-top { flex-direction: column; align-items: flex-start; gap: 4px; }
+.grid.list-view .tag-row { display: none; }
+.grid.list-view .card-actions { border-top: 0; padding-top: 0; justify-content: flex-end; }
+@media (max-width: 900px) {
+  .grid.list-view .lesson-card { grid-template-columns: 1fr; }
+  .grid.list-view .card-actions { border-top: 1px solid var(--border); padding-top: 10px; justify-content: flex-start; }
+}
+
+/* Roadmap */
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 14px;
+}
+.road-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.road-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+.road-bar { height: 7px; border-radius: 999px; background: var(--surface-alt); overflow: hidden; margin: 10px 0 6px; }
+.road-bar > i { display: block; height: 100%; width: 0%; transition: width 0.3s; }
+.road-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+/* View switch */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface);
+}
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.seg button.active { background: var(--primary-soft); color: var(--primary); }
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 18h4"/><circle cx="12" cy="9" r="2.2"/></svg></span>
+        <span>
+          LTDD Nâng Cao
+          <span class="brand-sub">React Native TypeScript · 13 buổi</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="index.html" aria-current="page">Trang chủ</a>
+        <a class="nav-link" href="dashboard.html">Dashboard</a>
+        <a class="nav-link" href="#roadmap">Lộ trình</a>
+        <a class="nav-link" href="#resources">Mã nguồn mẫu</a>
+        <button class="icon-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Đổi giao diện sáng tối">&#9790; Tối</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">&#9679; HỌC PHẦN THỰC HÀNH · 13 BÀI GIẢNG HTML TƯƠNG TÁC</div>
+      <h1>Lập trình trên Thiết bị di động</h1>
+      <p class="hero-sub">
+        <strong>React Native TypeScript nâng cao — 13 buổi.</strong> Mở trực tiếp từng bài từ
+        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi1.html</span>
+        đến
+        <span style="font-family:var(--mono);background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px">baigiangbuoi13.html</span>,
+        xem trước ngay trên trang, tải mã nguồn mẫu <span style="font-family:var(--mono)">.tar.gz</span> và đồng bộ tiến độ với Dashboard.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-white" id="nextBtn" href="baigiangbuoi1.html" onclick="markOpened(nextLesson().n)">Học tiếp Buổi 1</a>
+        <a class="btn btn-glass" href="dashboard.html">Mở Dashboard quản lý</a>
+        <button class="btn btn-glass" type="button" onclick="openPreview(nextLesson().n)">Xem nhanh bài tiếp theo</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="stats-grid" aria-label="Thống kê nhanh">
+      <div class="stat-card">
+        <span class="stat-label">Tổng bài giảng</span>
+        <span class="stat-val">13</span>
+        <span class="stat-note">baigiangbuoi1 → baigiangbuoi13</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Đã hoàn thành</span>
+        <span class="stat-val" id="doneCount" style="color:var(--teal)">0</span>
+        <span class="stat-note" id="todoNote">Còn 13 buổi chưa học</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Tiến độ học</span>
+        <span class="stat-val" id="percent">0%</span>
+        <div class="progress-track"><div class="progress-fill" id="mainBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Mở gần nhất</span>
+        <span class="stat-val" id="lastVal" style="font-size:20px;padding-top:4px">Chưa mở</span>
+        <span class="stat-note" id="lastNote"><a href="dashboard.html">Xem chi tiết tại Dashboard →</a></span>
+      </div>
+    </section>
+
+    <div class="section-head" id="lessons">
+      <div>
+        <h2>Danh sách 13 buổi học</h2>
+        <p>Tìm kiếm không dấu (vd: <em>xac thuc</em>, <em>bao mat</em>, <em>kiem thu</em>, <em>docker</em>) hoặc lọc theo nhóm chủ đề.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Kiểu hiển thị">
+        <button type="button" id="viewGridBtn" class="active" onclick="setView('grid')">Lưới thẻ</button>
+        <button type="button" id="viewListBtn" onclick="setView('list')">Danh sách</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input class="input" id="search" type="search" placeholder="Tìm OTP, Firebase, Bluetooth, EAS, Jest, CI/CD, MongoDB, Docker, AI..." oninput="renderCards()">
+      </div>
+      <select class="select" id="statusFilter" onchange="renderCards()" aria-label="Lọc trạng thái">
+        <option value="all">Tất cả trạng thái</option>
+        <option value="todo">Chưa học</option>
+        <option value="done">Đã học</option>
+      </select>
+      <a class="btn btn-soft btn-sm" href="dashboard.html">Dashboard chi tiết</a>
+    </div>
+
+    <div class="chips" id="groupChips" role="group" aria-label="Lọc theo nhóm chủ đề"></div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="section-head" id="roadmap">
+      <div>
+        <h2>Lộ trình 4 giai đoạn</h2>
+        <p>Nhấn vào từng giai đoạn để lọc nhanh các buổi tương ứng ở phía trên.</p>
+      </div>
+      <button class="btn btn-soft btn-sm" type="button" onclick="selectGroup(-1)">Hiện tất cả 13 buổi</button>
+    </div>
+    <div class="roadmap-grid" id="roadmapGrid"></div>
+
+    <div class="section-head" id="resources">
+      <div>
+        <h2>Kho mã nguồn mẫu thực hành (<span style="font-family:var(--mono);font-size:17px">.tar.gz</span>)</h2>
+        <p>11 gói mã nguồn duy nhất có trong thư mục <span class="mono">LTDD_NANGCAO/</span> (đã lược bỏ các bản sao trùng <span class="mono">(1)</span>, <span class="mono">(2)</span>, <span class="mono">(3)</span>).</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Buổi</th>
+            <th>Tên gói mã nguồn</th>
+            <th>Dung lượng</th>
+            <th>Ghi chú thư mục giải nén</th>
+            <th>Tải về</th>
+          </tr>
+        </thead>
+        <tbody id="archiveBody"></tbody>
+      </table>
+    </div>
+
+    <div class="section-head">
+      <div><h2>Hướng dẫn triển khai &amp; khắc phục lỗi 404</h2></div>
+    </div>
+    <div class="callout">
+      <strong>Lưu ý quan trọng khi đưa lên GitHub Pages hoặc mở offline:</strong>
+      <ul style="margin:6px 0 0;padding-left:18px">
+        <li>Tất cả các file <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> và <span class="mono">baigiangbuoi1.html</span> → <span class="mono">baigiangbuoi13.html</span> phải nằm <strong>cùng một thư mục</strong>.</li>
+        <li><strong>Đã sửa lỗi Buổi 13:</strong> phiên bản <span class="mono">Index.html</span> cũ trỏ nhầm Buổi 13 về <span class="mono">bai.html</span>; bản mới này đã liên kết đúng sang <span class="mono">baigiangbuoi13.html</span>.</li>
+        <li><strong>Phân biệt chữ hoa/thường trên GitHub Pages (Linux):</strong> hãy xóa các file cũ <span class="mono">Index.html</span>, <span class="mono">Index (2).html</span>, <span class="mono">Dashboard.html</span> và giữ đúng tên chữ thường <span class="mono">index.html</span>, <span class="mono">dashboard.html</span> để mọi đường dẫn chéo hoạt động ổn định.</li>
+        <li>Bạn có thể dùng công cụ kiểm tra mã HTTP tự động trong <a href="dashboard.html#diagnostics">trang Dashboard</a> sau khi deploy lên GitHub Pages / Live Server.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    React Native TypeScript Nâng Cao (13 buổi) · <a href="index.html">index.html</a> &amp; <a href="dashboard.html">dashboard.html</a> · Tiến độ lưu cục bộ trên trình duyệt (<span class="mono">rn13-progress-v1</span>).
+  </footer>
+
+  <!-- Modal Live Preview -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle" onclick="if(event.target===this) closePreview()">
+    <div class="modal-shell" id="previewShell">
+      <div class="modal-head">
+        <div class="modal-title" id="previewTitle">Xem trước bài giảng</div>
+        <div class="modal-controls">
+          <button class="btn btn-soft btn-sm" type="button" onclick="stepPreview(-1)" title="Buổi trước">← Trước</button>
+          <select class="select" id="previewSelect" style="padding:6px 8px;font-size:13px" onchange="openPreview(Number(this.value))" aria-label="Chọn buổi học"></select>
+          <button class="btn btn-soft btn-sm" type="button" onclick="stepPreview(1)" title="Buổi sau">Sau →</button>
+          <button class="btn btn-teal btn-sm" id="previewDoneBtn" type="button" onclick="togglePreviewDone()">Đánh dấu đã học</button>
+          <a class="btn btn-sm" id="previewOpenTab" href="baigiangbuoi1.html" target="_blank" rel="noopener">Tab mới ↗</a>
+          <button class="btn btn-soft btn-sm" type="button" onclick="toggleModalFullscreen()">Toàn màn hình</button>
+          <button class="btn btn-danger btn-sm" type="button" onclick="closePreview()">Đóng ✕</button>
+        </div>
+      </div>
+      <div class="modal-frame-wrap">
+        <iframe class="modal-frame" id="previewFrame" title="Nội dung bài giảng"></iframe>
+      </div>
+      <div class="modal-foot">
+        <span id="previewMeta">File: baigiangbuoi1.html</span>
+        <span>Mẹo: Nếu trình duyệt chặn khung nhúng khi mở trực tiếp bằng <span class="mono">file://</span>, hãy bấm <strong>Tab mới ↗</strong>. Phím <span class="mono">Esc</span> để đóng.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LESSONS = [{"n": 1, "file": "baigiangbuoi1.html", "size": 260575, "title": "React Native Nâng cao: useEffect và gọi API", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Vòng đời useEffect, fetch/axios API, async/await, xử lý loading–error–empty và FlatList.", "tags": ["useEffect", "fetch API", "async/await", "FlatList"], "archive": "Native+Nang+Cao+Bai.tar.gz", "archiveSize": 15386, "unpacked": "Native+Nang+Cao+Bai/App.tsx"}, {"n": 2, "file": "baigiangbuoi2.html", "size": 277943, "title": "Xác thực OTP / Email qua Firebase", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Đăng nhập OTP, email/mật khẩu, đặt lại mật khẩu, Firebase Authentication và quản lý phiên.", "tags": ["OTP", "Email Auth", "Firebase", "Phiên đăng nhập"], "archive": "Buoi+Xac+Thuc+Otp.tar.gz", "archiveSize": 19869, "unpacked": "Buoi+Xac+Thuc+Otp/App.tsx"}, {"n": 3, "file": "baigiangbuoi3.html", "size": 272726, "title": "Phân quyền file, thẻ nhớ và Bluetooth TypeScript", "group": "Nền tảng nâng cao", "groupId": 0, "desc": "Quyền đọc/ghi file, thẻ nhớ, Sharing.shareAsync, Bluetooth và xử lý never_ask_again bằng TypeScript.", "tags": ["Phân quyền", "File/CSV", "Bluetooth", "TypeScript"], "archive": "Buoi+Phan+Quyen+File.tar.gz", "archiveSize": 19522, "unpacked": "Buoi+Phan+Quyen+File/App.tsx"}, {"n": 4, "file": "baigiangbuoi4.html", "size": 263905, "title": "Đóng gói CH Play và App Store", "group": "Phát hành và vận hành", "groupId": 1, "desc": "EAS Build, tài khoản demo xét duyệt, Data Safety/App Privacy, Privacy Policy và phát hành store.", "tags": ["EAS Build", "CH Play", "App Store", "Data Safety"], "archive": "Buoi+Ong+Goi+Ch.tar.gz", "archiveSize": 17179, "unpacked": ""}, {"n": 5, "file": "baigiangbuoi5.html", "size": 273822, "title": "Lỗi production, Analytics và cập nhật OTA", "group": "Phát hành và vận hành", "groupId": 1, "desc": "Theo dõi crash production, sự kiện Analytics với Union type TypeScript, lọc dữ liệu nhạy cảm và OTA.", "tags": ["Crash", "Analytics", "OTA Update", "TypeScript"], "archive": "Buoi+Loi+Production+Analytics.tar.gz", "archiveSize": 20191, "unpacked": ""}, {"n": 6, "file": "baigiangbuoi6.html", "size": 262431, "title": "Tối ưu hiệu năng, FlatList, ảnh và bộ nhớ", "group": "Phát hành và vận hành", "groupId": 1, "desc": "JS thread, virtualization FlatList lớn, debounce tìm kiếm, thumbnail cache và đo bằng Perf Monitor.", "tags": ["Hiệu năng", "FlatList", "Debounce", "Bộ nhớ"], "archive": "Buoi+Toi+Uu+Hieu.tar.gz", "archiveSize": 18613, "unpacked": ""}, {"n": 7, "file": "baigiangbuoi7.html", "size": 272977, "title": "Kiểm thử Jest và React Native Testing Library", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Unit test, Testing Library (findBy/getBy), mock API và kiểm thử luồng xác thực số điện thoại/OTP.", "tags": ["Jest", "Testing Library", "Mock API", "Test OTP"], "archive": "Buoi+Kiem+Thu+Jest.tar.gz", "archiveSize": 19765, "unpacked": ""}, {"n": 8, "file": "baigiangbuoi8.html", "size": 257767, "title": "CI/CD GitHub Actions và EAS Workflows", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Tự động kiểm tra trên pull request, trigger on/push main, build & phân phối Internal Testing/TestFlight.", "tags": ["CI/CD", "GitHub Actions", "EAS Workflows", "TestFlight"], "archive": "Buoi+Ci+Cd+Github.tar.gz", "archiveSize": 16335, "unpacked": ""}, {"n": 9, "file": "baigiangbuoi9.html", "size": 264725, "title": "Bảo mật token và chống lộ khóa API", "group": "Chất lượng và bảo mật", "groupId": 2, "desc": "Phân biệt AsyncStorage vs SecureStore/Keychain, JWT, bảo vệ bí mật phía server và chống lộ API key.", "tags": ["SecureStore", "JWT", "Keychain", "API Security"], "archive": "Buoi+Bao+Mat+Token.tar.gz", "archiveSize": 17957, "unpacked": ""}, {"n": 10, "file": "baigiangbuoi10.html", "size": 277085, "title": "Tổng kết dự án React Native hoàn chỉnh", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Bản đồ kiến trúc 10 buổi, kết nối xác thực, phân quyền/xuất CSV, kiểm thử, bảo mật và vận hành thực tế.", "tags": ["Tổng kết", "Kiến trúc", "End-to-End", "Roadmap"], "archive": "Buoi+10+Tong+Ket.tar.gz", "archiveSize": 23940, "unpacked": ""}, {"n": 11, "file": "baigiangbuoi11.html", "size": 275043, "title": "React Native với MongoDB, MySQL, SQL Server", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Thiết kế backend API bảo vệ bằng token, kết nối MongoDB/MySQL (mysql2)/SQL Server, biến môi trường và CI/CD.", "tags": ["MongoDB", "MySQL", "SQL Server", "Backend API"], "archive": "", "archiveSize": 0, "unpacked": ""}, {"n": 12, "file": "baigiangbuoi12.html", "size": 277214, "title": "Tích hợp API AI Chatbox", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Xây dựng trợ lý AI chatbox, giữ ngữ cảnh hội thoại, backend ẩn khóa API, kiểm thử mock AI và an toàn dữ liệu.", "tags": ["AI Chatbox", "Streaming", "Context", "Mock Test"], "archive": "Buoi+12+Tich+Hop.tar.gz", "archiveSize": 22944, "unpacked": ""}, {"n": 13, "file": "baigiangbuoi13.html", "size": 277232, "title": "Ôn tập và 15 bài tập lớn theo nhóm", "group": "Dự án hoàn chỉnh", "groupId": 3, "desc": "Tổng ôn JWT/OTP, MongoDB, Docker, Cloud, CI/CD; 15 đề tài bài tập lớn, kế hoạch 4 tuần và thang điểm chấm.", "tags": ["15 đề tài", "Docker", "Cloud", "Thang điểm"], "archive": "", "archiveSize": 0, "unpacked": ""}];
+    const GROUPS = [{"id": 0, "name": "Nền tảng nâng cao", "short": "Nền tảng", "range": "Buổi 1–3", "desc": "useEffect, gọi API, Firebase OTP/Email, phân quyền file & Bluetooth.", "color": "#0b5ed7"}, {"id": 1, "name": "Phát hành và vận hành", "short": "Phát hành", "range": "Buổi 4–6", "desc": "EAS Build, Store, Analytics, OTA update và tối ưu hiệu năng FlatList.", "color": "#078e67"}, {"id": 2, "name": "Chất lượng và bảo mật", "short": "Chất lượng", "range": "Buổi 7–9", "desc": "Jest/RTL, CI/CD GitHub Actions, SecureStore, JWT & bảo mật khóa API.", "color": "#5b42d6"}, {"id": 3, "name": "Dự án hoàn chỉnh", "short": "Dự án", "range": "Buổi 10–13", "desc": "Tổng kết, MongoDB/MySQL/SQL Server, AI Chatbox và 15 bài tập lớn.", "color": "#c97a00"}];
+    
+const KEY_PROGRESS = 'rn13-progress-v1';
+const KEY_NOTES = 'rn13-notes-v1';
+const KEY_META = 'rn13-meta-v1';
+const KEY_THEME = 'rn13-theme-v1';
+
+function storageGet(k, fallback) {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) { return fallback; }
+}
+function storageSet(k, v) {
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
+function getDone() {
+  const arr = storageGet(KEY_PROGRESS, []);
+  return Array.isArray(arr) ? arr.map(Number).filter(n => n >= 1 && n <= 13) : [];
+}
+function setDone(arr) {
+  const uniq = [...new Set(arr.map(Number).filter(n => n >= 1 && n <= 13))].sort((a,b) => a - b);
+  storageSet(KEY_PROGRESS, uniq);
+  return uniq;
+}
+function getNotes() {
+  const o = storageGet(KEY_NOTES, {});
+  return (o && typeof o === 'object') ? o : {};
+}
+function saveNote(n, text) {
+  const notes = getNotes();
+  if (text && text.trim()) notes[n] = text.trim();
+  else delete notes[n];
+  storageSet(KEY_NOTES, notes);
+}
+function getMeta() {
+  const o = storageGet(KEY_META, { lastOpened: null, doneAt: {} });
+  if (!o || typeof o !== 'object') return { lastOpened: null, doneAt: {} };
+  if (!o.doneAt || typeof o.doneAt !== 'object') o.doneAt = {};
+  return o;
+}
+function markOpened(n) {
+  const meta = getMeta();
+  meta.lastOpened = { n: Number(n), at: new Date().toISOString() };
+  storageSet(KEY_META, meta);
+}
+function toggleDone(n, checked) {
+  n = Number(n);
+  const done = getDone();
+  const meta = getMeta();
+  let next;
+  if (checked) {
+    next = [...new Set([...done, n])];
+    meta.doneAt[n] = new Date().toISOString();
+  } else {
+    next = done.filter(x => x !== n);
+    delete meta.doneAt[n];
+  }
+  storageSet(KEY_META, meta);
+  setDone(next);
+}
+function nextLesson() {
+  const d = getDone();
+  return LESSONS.find(x => !d.includes(x.n)) || LESSONS[0];
+}
+function norm(s) {
+  return String(s || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase();
+}
+function esc(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+function fmtKB(bytes) {
+  return (bytes / 1024).toFixed(1) + ' KB';
+}
+function fmtDate(iso) {
+  if (!iso) return '';
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
+           ' ' + d.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+  } catch (e) { return ''; }
+}
+let toastTimer = null;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.innerHTML = t === 'dark' ? '&#9788; Sáng' : '&#9790; Tối';
+}
+function initTheme() {
+  let saved = 'light';
+  try { saved = localStorage.getItem(KEY_THEME) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (e) {}
+  applyTheme(saved);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const next = cur === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem(KEY_THEME, next); } catch (e) {}
+  applyTheme(next);
+}
+window.addEventListener('storage', (e) => {
+  if ([KEY_PROGRESS, KEY_NOTES, KEY_META, KEY_THEME].includes(e.key)) {
+    if (e.key === KEY_THEME) applyTheme(e.newValue || 'light');
+    if (typeof render === 'function') render();
+  }
+});
+
+
+    let selectedGroup = -1;
+    let currentView = 'grid';
+    let previewNum = 1;
+
+    function selectGroup(gid) {
+      selectedGroup = gid;
+      renderChips();
+      renderCards();
+      document.getElementById('lessons').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setView(mode) {
+      currentView = mode;
+      const grid = document.getElementById('grid');
+      grid.classList.toggle('list-view', mode === 'list');
+      document.getElementById('viewGridBtn').classList.toggle('active', mode === 'grid');
+      document.getElementById('viewListBtn').classList.toggle('active', mode === 'list');
+    }
+
+    function renderChips() {
+      const wrap = document.getElementById('groupChips');
+      const items = [{ id: -1, name: 'Tất cả', count: LESSONS.length }]
+        .concat(GROUPS.map(g => ({ id: g.id, name: g.name, count: LESSONS.filter(x => x.groupId === g.id).length })));
+      wrap.innerHTML = items.map(it =>
+        `<button type="button" class="chip ${selectedGroup === it.id ? 'active' : ''}" onclick="selectedGroup=${it.id};renderChips();renderCards()">${esc(it.name)} (${it.count})</button>`
+      ).join('');
+    }
+
+    function renderRoadmap() {
+      const done = getDone();
+      const wrap = document.getElementById('roadmapGrid');
+      wrap.innerHTML = GROUPS.map(g => {
+        const list = LESSONS.filter(x => x.groupId === g.id);
+        const cnt = list.filter(x => done.includes(x.n)).length;
+        const pct = Math.round((cnt / list.length) * 100);
+        return `
+          <button type="button" class="road-card" onclick="selectGroup(${g.id})">
+            <span class="pill pill-g${g.id}">${esc(g.range)}</span>
+            <h3 style="margin:10px 0 5px;font-size:16px">${esc(g.name)}</h3>
+            <p style="margin:0;font-size:13px;color:var(--muted)">${esc(g.desc)}</p>
+            <div class="road-bar"><i style="width:${pct}%;background:${g.color}"></i></div>
+            <div class="road-meta"><span>${cnt}/${list.length} buổi</span><span>${pct}%</span></div>
+          </button>`;
+      }).join('');
+    }
+
+    function renderArchives() {
+      const body = document.getElementById('archiveBody');
+      const withArc = LESSONS.filter(x => x.archive);
+      body.innerHTML = withArc.map(x => `
+        <tr>
+          <td><strong>Buổi ${x.n}</strong></td>
+          <td><span class="mono">${esc(x.archive)}</span><div style="font-size:12px;color:var(--muted);margin-top:3px">${esc(x.title)}</div></td>
+          <td>${fmtKB(x.archiveSize)}</td>
+          <td>${x.unpacked ? `<a class="mono" href="${esc(x.unpacked)}" target="_blank" rel="noopener">${esc(x.unpacked)}</a>` : '<span style="color:var(--muted)">Giải nén từ file .tar.gz</span>'}</td>
+          <td><a class="btn btn-outline btn-sm" href="${esc(x.archive)}" download>Tải xuống ↓</a></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCards() {
+      const q = norm(document.getElementById('search').value.trim());
+      const st = document.getElementById('statusFilter').value;
+      const done = getDone();
+      const filtered = LESSONS.filter(x => {
+        const isDone = done.includes(x.n);
+        if (selectedGroup !== -1 && x.groupId !== selectedGroup) return false;
+        if (st === 'done' && !isDone) return false;
+        if (st === 'todo' && isDone) return false;
+        if (!q) return true;
+        const hay = norm(`buoi ${x.n} ${x.title} ${x.desc} ${x.group} ${x.file} ${x.tags.join(' ')} ${x.archive}`);
+        return hay.includes(q);
+      });
+
+      const grid = document.getElementById('grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state"><strong>Không tìm thấy bài giảng phù hợp.</strong><p style="margin:6px 0 12px">Thử đổi từ khóa tìm kiếm hoặc chọn lại nhóm chủ đề.</p><button class="btn btn-soft btn-sm" type="button" onclick="document.getElementById('search').value='';document.getElementById('statusFilter').value='all';selectGroup(-1)">Đặt lại bộ lọc</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(x => {
+        const isDone = done.includes(x.n);
+        const numStr = String(x.n).padStart(2, '0');
+        return `
+          <article class="lesson-card ${isDone ? 'is-done' : ''}">
+            <div class="card-top">
+              <span class="lesson-num">${numStr}</span>
+              <span class="pill pill-g${x.groupId}">${esc(x.group)}</span>
+            </div>
+            <div>
+              <h3 class="lesson-title">Buổi ${x.n}: ${esc(x.title)}</h3>
+              <p class="lesson-desc">${esc(x.desc)}</p>
+            </div>
+            <div class="tag-row">${x.tags.map(t => `<span class="mini-tag">${esc(t)}</span>`).join('')}</div>
+            <div class="file-row">
+              <span class="mono">${esc(x.file)}</span>
+              <span>${fmtKB(x.size)}</span>
+            </div>
+            <div class="card-actions">
+              <a class="btn btn-sm" href="${esc(x.file)}" onclick="markOpened(${x.n})">Mở bài giảng</a>
+              <button class="btn btn-soft btn-sm" type="button" onclick="openPreview(${x.n})">Xem nhanh</button>
+              ${x.archive ? `<a class="btn btn-outline btn-sm" href="${esc(x.archive)}" download title="Tải mã nguồn mẫu ${esc(x.archive)}">Code mẫu ↓</a>` : ''}
+              <label class="check-label">
+                <input type="checkbox" ${isDone ? 'checked' : ''} onchange="onToggle(${x.n}, this.checked)">
+                Đã học
+              </label>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function onToggle(n, checked) {
+      toggleDone(n, checked);
+      render();
+      toast(checked ? `Đã đánh dấu hoàn thành Buổi ${n}` : `Đã chuyển Buổi ${n} về chưa học`);
+    }
+
+    function openPreview(n) {
+      const item = LESSONS.find(x => x.n === Number(n)) || LESSONS[0];
+      previewNum = item.n;
+      markOpened(item.n);
+      const modal = document.getElementById('previewModal');
+      document.getElementById('previewTitle').textContent = `Buổi ${item.n}: ${item.title}`;
+      document.getElementById('previewFrame').src = item.file;
+      document.getElementById('previewOpenTab').href = item.file;
+      document.getElementById('previewSelect').value = String(item.n);
+      document.getElementById('previewMeta').textContent = `File: ${item.file} (${fmtKB(item.size)}) · Nhóm: ${item.group}`;
+      syncPreviewDoneBtn();
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      renderStats();
+    }
+
+    function syncPreviewDoneBtn() {
+      const ok = getDone().includes(previewNum);
+      const b = document.getElementById('previewDoneBtn');
+      b.textContent = ok ? '✓ Đã học (bỏ đánh dấu)' : 'Đánh dấu đã học';
+      b.className = ok ? 'btn btn-soft btn-sm' : 'btn btn-teal btn-sm';
+    }
+
+    function togglePreviewDone() {
+      const ok = getDone().includes(previewNum);
+      onToggle(previewNum, !ok);
+      syncPreviewDoneBtn();
+    }
+
+    function stepPreview(delta) {
+      let next = previewNum + delta;
+      if (next < 1) next = 13;
+      if (next > 13) next = 1;
+      openPreview(next);
+    }
+
+    function toggleModalFullscreen() {
+      const shell = document.getElementById('previewShell');
+      const modal = document.getElementById('previewModal');
+      shell.classList.toggle('fullscreen');
+      modal.classList.toggle('has-fs');
+    }
+
+    function closePreview() {
+      const modal = document.getElementById('previewModal');
+      modal.classList.remove('open', 'has-fs');
+      document.getElementById('previewShell').classList.remove('fullscreen');
+      document.getElementById('previewFrame').src = 'about:blank';
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.getElementById('previewModal').classList.contains('open')) {
+        closePreview();
+      }
+    });
+
+    function populatePreviewSelect() {
+      const sel = document.getElementById('previewSelect');
+      sel.innerHTML = LESSONS.map(x => `<option value="${x.n}">Buổi ${x.n} - ${esc(x.file)}</option>`).join('');
+    }
+
+    function renderStats() {
+      const d = getDone();
+      const pct = Math.round((d.length / LESSONS.length) * 100);
+      document.getElementById('doneCount').textContent = d.length;
+      document.getElementById('todoNote').textContent = d.length === 13 ? 'Hoàn thành toàn bộ khóa học!' : `Còn ${13 - d.length} buổi chưa học`;
+      document.getElementById('percent').textContent = pct + '%';
+      document.getElementById('mainBar').style.width = pct + '%';
+
+      const nxt = nextLesson();
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.href = nxt.file;
+      nextBtn.textContent = d.length >= 13 ? 'Ôn lại Buổi 1' : `Học tiếp Buổi ${nxt.n}`;
+
+      const meta = getMeta();
+      const lv = document.getElementById('lastVal');
+      const ln = document.getElementById('lastNote');
+      if (meta.lastOpened && meta.lastOpened.n) {
+        const it = LESSONS.find(x => x.n === Number(meta.lastOpened.n));
+        if (it) {
+          lv.innerHTML = `<a href="${esc(it.file)}">Buổi ${it.n}</a>`;
+          ln.textContent = fmtDate(meta.lastOpened.at);
+        }
+      }
+    }
+
+    function render() {
+      renderStats();
+      renderChips();
+      renderCards();
+      renderRoadmap();
+    }
+
+    initTheme();
+    populatePreviewSelect();
+    renderArchives();
+    render();
+  </script>
+</body>
+</html>
